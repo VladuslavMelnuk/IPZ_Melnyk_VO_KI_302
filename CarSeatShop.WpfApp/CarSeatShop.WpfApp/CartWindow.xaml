@@ -1,0 +1,49 @@
+﻿<Window x:Class="CarSeatShop.WpfApp.CartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CarSeatShop.WpfApp"
+        mc:Ignorable="d"
+        Title="Ваш кошик" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Товари у вашому кошику" FontSize="20" FontWeight="Bold" Margin="5"/>
+
+        <ListView Name="CartListView" Grid.Row="1" Margin="5" SelectionMode="Single">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Назва" Width="250" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Ціна (грн)" Width="150" DisplayMemberBinding="{Binding Price}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Name="RemoveButton" Content="Видалити обраний" 
+                    Grid.Column="0" HorizontalAlignment="Left" 
+                    Margin="5" Padding="10,5" Click="RemoveButton_Click"/>
+
+            <TextBlock Name="TotalSumText" Text="Загалом: 0.00 грн" 
+                       Grid.Column="1" HorizontalAlignment="Right" 
+                       VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Margin="10"/>
+
+            <Button Name="PlaceOrderButton" Content="Оформити замовлення" 
+                    Grid.Column="2" HorizontalAlignment="Right" 
+                    Margin="5" Padding="10,5" Click="PlaceOrderButton_Click"/>
+        </Grid>
+
+    </Grid>
+</Window>
